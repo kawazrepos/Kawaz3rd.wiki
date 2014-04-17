@@ -183,5 +183,5 @@ PyCharm > Preferences > Project Interpreter > Python Interpreterで、`~/.pyenv/
 
 ```sh
 $ cd `pyenv root`/versions # ~/.pyenv/versions
-$ cp -f 3.3.3/bin/python kawaz/bin/python
+$ cp -f 3.3.3/bin/python kawaz/bin/python3.3
 ```
