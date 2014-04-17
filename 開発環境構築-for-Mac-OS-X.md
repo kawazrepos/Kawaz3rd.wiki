@@ -1,0 +1,172 @@
+# 開発環境構築 for Mac OS X
+
+## Xcodeのインストール
+
+Xcodeの最新版を`Mac App Store`から導入してください
+
+## Command Line Toolのインストール
+
+```sh
+$ xcode-select --install
+```
+
+ダイアログが出るのでインストールをクリックしましょう
+
+## Homebrewのインストール
+
+ソフトウェアのインストールにHomebrewの利用を推奨しています。
+導入していない方は、下記のように導入してください。
+
+```sh
+$ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)" # Install Homebrew
+```
+
+また、Homebrewの拡張である`Homebrew Cask`が非常に秀逸なのでこれも紹介します。
+
+Homebrew CaskはGUIアプリのインストールをHomebrewと同じインターフェイスで行えるようにするものです。
+後ほど、これを使ってIDEなどを導入します。
+
+```sh
+$ brew tap phinze/cask # Install Homebrew Cask
+$ brew install brew-cask 
+```
+
+## pyenv, pyenv-virtualenvのインストール
+
+`Kawaz`では、Python環境の構築に`pyenv`の利用を強くオススメしています。
+
+`Homebrew`で導入するのが楽でオススメです
+
+```sh
+$ brew install pyenv
+$ brew install pyenv-virtualenv
+$ echo 'export PATH="$HOME/.pyenv/bin:$PATH"' >> ~/.bash_profile
+$ source ~/.bashrc
+$ which pyenv
+> /usr/local/bin/pyenv
+```
+
+## Python 3.3.3のインストール
+
+`Kawaz3rd`は現時点でPython3.3.3での開発を前提にしております。
+
+```sh
+$ pyenv install 3.3.3
+$ pyenv global 3.3.3
+```
+
+## リポジトリのclone
+
+Githubからリポジトリをcloneしましょう。
+
+```sh
+$ cd ~/
+$ git clone git@github.com:kawazrepos/third-impact.git
+```
+
+### TIPS : hubの導入
+
+今後、Pull Requestを送ったり、簡単にcloneするために`hub`というgit拡張の導入を強くオススメしています
+
+```sh
+$ brew install hub
+```
+
+導入することで、cloneやPull Requestが楽に行えるようになります。特にこの辺はよく使うので便利です
+
+```sh
+$ git clone kawazrepos/third-impact # リポジトリをclone
+$ git pull-request -b develop # 現在のブランチからdevelopへのPull Request作成
+$ git pull-request -b develop -i <issue_number>  # 同上。さらにissueに紐付ける
+```
+
+## virtualenvの作成
+
+`pyenv`を用いてvirtualenvを作成します。virtualenvを作成しておくと、ライブラリなどの環境がカプセル化でき、他の環境を汚さずにプロジェクトごとにライブラリを管理することができて便利です。
+
+```sh
+$ cd third-impact
+$ python --version # バージョンが正しいか確認する
+> Python 3.3.3 
+$ pyenv virtualenv kawaz
+$ pyenv local kawaz
+$ pyenv virtualenvs # virtualenvが適応されているか確認する
+> * kawaz
+```
+
+こうすることで、リポジトリルートに`.python-version`が作成されます。これにより、このディレクトリ以下の階層では常に`kawaz`のvirtualenvが利用されます
+
+## 依存ライブラリのインストール
+
+Pythonのパッケージ管理ツールである`pip`を用いてインストールします。`pyenv`を利用すると最初から`pip`が利用できます。お便利ですね。
+
+```sh
+$ pip install -r requirements.txt
+$ pip install -r requirements-test.txt
+```
+
+## テストの実行
+
+念のため、今から利用しようとしているKawazのバージョンが正しいかを確認するためにテストを実行します。
+
+正常に環境が構築できていれば、テストが全て通るはずです。
+
+```sh
+$ python manage.py test kawaz
+> Creating test database for alias 'default'...
+> .................................................................................................................................................
+> ----------------------------------------------------------------------
+> Ran XXX tests in X.XXXs
+
+> OK
+> Destroying test database for alias 'default'...
+```
+
+## データベースの初期化
+
+```sh
+$ python manage.py syncdb
+```
+
+パスワードやユーザー名を聞かれるので入力しましょう（そのうちテストデータ作ります）
+
+## サーバーの起動
+
+```sh
+$ honcho start -f Procfile.dev
+```
+
+これで正常にKawazが動き出します！
+
+`http://localhost:8000`にアクセスするとKawazが表示されるはずです。
+
+`honcho`はサーバーやデータベースと言ったサービスをまとめて起動することができるユーティリティです。
+
+RubyのWeb開発をされている方は`foreman`をご存じかも知れませんが、それのPython実装になっています。
+
+## PyCharmの導入
+
+開発用のIDE(統合開発環境)として`PyCharm`の利用をオススメしています。
+
+PyCharmには、完全無料で利用できるPyCharm Community Editionと、年額のサブスクリプションライセンスであるProffesionalが存在します。学生は年額$30ぐらいで購入できるので、Professional版の購入を推奨します。
+
+先ほど紹介した`Homebrew Cask`を利用すれば、これもコマンド一発で導入できます。
+
+```sh
+$ brew cask install pycharm-ce # Community Edition
+$ open "~/Application/PyCharm CE.app"
+```
+
+or
+
+```sh
+$ brew cask install pycharm
+$ open ~/Application/PyCharm.app
+```
+
+
+## Adminページの利用
+
+`http://localhost:8000/admin`でAdminページの利用ができます。
+
+ID/passwordは、データベースの初期化時に設定したものを利用してください。
