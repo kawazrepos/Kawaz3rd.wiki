@@ -1,1 +1,1 @@
-[開発環境構築 for Mac OS X · kawazrepos/third-impact Wiki](https://github.com/kawazrepos/third-impact/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-for-Mac-OS-X)
+[開発環境構築 for Mac OS X](https://github.com/kawazrepos/third-impact/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-for-Mac-OS-X)
