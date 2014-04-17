@@ -170,3 +170,18 @@ $ open ~/Application/PyCharm.app
 `http://localhost:8000/admin`でAdminページの利用ができます。
 
 ID/passwordは、データベースの初期化時に設定したものを利用してください。
+
+## FAQ
+
+### PyCharm上でvirtualenvを認識して名前解決したい
+
+PyCharm > Preferences > Project Interpreter > Python Interpreterで、`~/.pyenv/versions/kawaz/bin/python`を指定すれば良いのですが、このままでは正常に動きません。
+
+理由として、virtualenv環境以下のbinは、各バージョンのPythonへのsymlinkとなっており、これをそのまま読み込ませると、virtualenvs以下のライブラリをPyCharmが認識してくれないという問題が発生します。
+
+非常にdirtyな解決策ですが、*実体をvirtualenv下にコピーする*ことで解決します。
+
+```sh
+$ cd `pyenv root`/versions # ~/.pyenv/versions
+$ cp -f 3.3.3/bin/python kawaz/bin/python
+```
