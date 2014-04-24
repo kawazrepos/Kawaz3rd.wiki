@@ -46,12 +46,12 @@ Personaはroleを持ち、以下の5つのroleが存在する。概ね、権限�
 |-------|--------|
 | ○      | そのモデルのオブジェクト**全てに**該当のパーミッションが存在する |
 | ×      | そのモデルのオブジェクト**全てに**該当のパーミッションが存在しない |
-| A      | そのオブジェクトを所持している |
-| C     | そのオブジェクトを所持、またはメンバーである |
-| D     | pub_stateがDraftである |
-| P     |  そのオブジェクトのpub_stateがPublicである |
-| I       |  そのオブジェクトのpub_stateがPublicまたはPrivateである |
-| S      | 操作者と対象者が同じである |
+| [A]uthor      | そのオブジェクトを所持している |
+| [C]ollaborator     | そのオブジェクトを所持、またはメンバーである |
+| [D]raft     | pub_stateがDraftである |
+| [P]ublic     |  そのオブジェクトのpub_stateがPublicである |
+| [I]nternal       |  そのオブジェクトのpub_stateがPublicまたはPrivateである |
+| [S]elf      | 操作者と対象者が同じである |
 
 また、通常、addはオブジェクトパーミッションでは扱わない。
 
@@ -287,8 +287,8 @@ assign_roleはroleを変更する権限で、Seeleのみ可能である。これ
 |projects.change_project | C        |C       |C             |×        |
 |projects.delete_project | A        |A        |A             |×        |
 |projects.view_project | I or C        |I or C        |I or C             |P        |
-|projects.join_project | S or C        |S or C        |S or C             |×        |
-|projects.quit_project | S or A        |S or A        |S or A             |×        |
+|projects.join_project | I and (S or C)        |I and (S or C)        |I and (S or C)             |×        |
+|projects.quit_project | I and (S or A)        |I and (S or A)        |I and (S or A)             |×        |
 |projects.change_category | ○        |○       |×             |×        |
 |projects.delete_category | ×        |×        |×             |×        |
 
