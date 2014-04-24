@@ -57,7 +57,7 @@ Personaはroleを持ち、以下の5つのroleが存在する。概ね、権限�
 
 また、これらの条件式は、普通の論理演算のように扱える。
 
-例えば`I or D`は、「pub_stateがPublic または Privateである、もしくはpub_stateがDraftかつ、自分の所属しているオブジェクト」となる。
+例えば`I or (D and A)`は、「pub_stateがPublic または Privateである、もしくはpub_stateがDraftかつ、自分の所属しているオブジェクト」となる。
 また`!`は反転であり、`!S`は対象が自分以外となる
 
 
@@ -110,7 +110,7 @@ ViewはWilleはProtected/Draftを閲覧できない。スタッフはDraftでも
 |--------------------------------------------------|---------|--------|-------------|--------|
 |blogs.change_entry | A        |A       |A             |×        |
 |blogs.delete_entry | A        |A        |A             |×        |
-|blogs.view_entry | I or D        |I or D        | I or D             |P        |
+|blogs.view_entry | I or (D and A)        |I or (D and A)        | I or (D and A)             |P        |
 |blogs.change_category | A        |A        |A             |×        |
 |blogs.delete_category | A        |A        |A             |×        |
 
@@ -145,7 +145,7 @@ ViewはWilleはProtected/Draftを閲覧できない。スタッフはDraftでも
 |--------------------------------------------------|---------|--------|-------------|--------|
 |events.change_event | A        |A       |A             |×        |
 |events.delete_event | A        |A        |A             |×        |
-|events.view_event | ID        |ID        |ID             |P        |
+|events.view_event | I or (D and A)        |I or (D and A)        |I or (D and A)             |P        |
 |events.attend_event | I and S        |I and S        |I and S             |P and S        |
 |events.quit_event | I and (S or A)       |I and (S or A)       |I and (S or A)  |P and (S or A)  |
 
