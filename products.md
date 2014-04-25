@@ -54,6 +54,7 @@ Projectとは基本的に独立しているが、Projectと紐付けることも
 | url                  | URL        | アップロードページへのURL | ファイルが指定されていれば未指定可能 |
 | version           | Char       | バージョン名                          | 空白文字可能 |
 | product          | ForeignKey(Product) | プロダクト |   |
+| download         | PositiveInteger     | ダウンロード数 |                           |
 
 GithubのReleaseのイメージに近いかも
 
@@ -93,4 +94,46 @@ Nervが追加可能。例えば「Mac」、「Windows」、「iPad」などと�
 
 # 要議論
 
-以下執筆中
+あくまでアイディア。たぶん乗らないのが多い
+
+## トップページへの表示順
+
+2ndのランダム表示は最悪だった。また配布形態が異なるため、人気順などで自動的にソートさせるのも難しい。
+
+### 案1
+
+各productにdisplay_mode的なフィールドを持たせて、運営が好きに並び替えられるようにする。
+
+例えばこんな感じ
+
+|value | description |
+|------|-------------|
+|advertisement | advertisement_imageがトップ上部のカルーセル内に表示される |
+|pickup        | advertisement_imageがトップページにグリッド上に表示される |
+|text          | ゲーム名のリンク + 小さなadvertisement_imageがトップページに表示される                 |
+|normal        | トップページには表示されずに、See More内にadvertisement_imageが表示される |
+
+名前は適当。Nerv権限で自由に表示を変えられるようにしたい。
+
+## Press情報の扱い by @meyco
+
+- Pressなどの掲載情報を扱えるようにしたい？
+
+or
+
+- Descriptionに勝手に書いて貰うようにする
+
+
+前者のメリットとしては「掲載ページまとめ」ページを作るのが非常に楽になる。例えばURLを入力すると勝手にタイトル取ってきてリンク貼るとか･･････。
+
+## カテゴリの扱い
+
+前述の通り。Projectのモノを使い回せるようにすべき？複数選択可能にしたい。
+
+## AppStore / Google Play専用のsyntax
+
+URL入力したら自動的にbadgeをembedして欲しい感じある･･････
+
+## i18n
+
+例えば『Wave Weaver』などは、日本語英語両対応してリリースしているので、productだけでもその辺のローカライズ機構があると嬉しい感じある。（あとでよい）
