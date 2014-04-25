@@ -49,7 +49,7 @@ Projectとは基本的に独立しているが、Projectと紐付けることも
 |フィールド名| 型 | 概要 | 備考 |
 |------------------|--------|-----------------------------------|--------|
 |  label              | Char | パッケージ名                   |          |
-|  platform       | ForeignKey(Platform) | 対象プラットフォーム | 未指定可能 |
+|  platform       | ManyToMany(Platform) | 対象プラットフォーム |  |
 |  file                | FileField | ファイル | URLが指定されていれば未指定可能 |
 | url                  | URL        | アップロードページへのURL | ファイルが指定されていれば未指定可能 |
 | version           | Char       | バージョン名                          | 空白文字可能 |
