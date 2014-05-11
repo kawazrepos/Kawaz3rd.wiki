@@ -154,6 +154,23 @@
 
 ## Lance of Longinus(For Nerv , Seele)
 
+* Announcements作成
+
+### Premissions
+
+
+
+## Announcements
+
+* お知らせ作成フォーム
+* お知らせ確認画面
+* お知らせ完了画面(2ndみたいに詳細ページに飛ばしてメッセージ出すでOK)
+* お知らせ一覧ページ
+* お知らせ詳細ページ
+* お知らせ編集ページ
+* お知らせ編集完了ページ(2ndみたいに詳細ページに飛ばしてメッセージ出すでOK)
+* お知らせ削除確認ページ
+* お知らせ削除完了ページ
 
 
 ## Central Dogma(For Seele)
