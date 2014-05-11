@@ -173,5 +173,5 @@
 * お知らせ削除完了ページ
 
 
-## Central Dogma(For Seele, Nelv(Read only?))
+## Central Dogma(For Seele, Nerv(Read only?))
 * Django Admin
