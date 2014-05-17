@@ -263,6 +263,59 @@ assign_roleはroleを変更する権限で、Seeleのみ可能である。これ
 
 唯一、SeeleとNervの扱いが異なるモデルでもある。
 
+## products
+
+### モデルパーミッション
+
+|パーミッション名                               | Seele | Nerv | Children | Wille |
+|--------------------------------------------------|---------|--------|-------------|--------|
+|products.add_product | ○        |○        |○             |×        |
+|products.change_product | ○        |○       |○             |×        |
+|products.delete_product | ○        |○        |○             |×        |
+|products.add_category | ○        |○        |×             |×        |
+|products.change_category | ○        |○       |×             |×        |
+|products.delete_category | ○        |○        |×             |×        |
+|products.add_platform | ○        |○        |×             |×        |
+|products.change_platform | ○        |○       |×             |×        |
+|products.delete_platform | ○        |○        |×             |×        |
+|products.add_package_release | ○        |○        |○             |×        |
+|products.change_package_release | ○        |○       |○             |×        |
+|products.delete_package_release | ○        |○        |○             |×        |
+|products.add_url_release | ○        |○        |○             |×        |
+|products.change_url_release | ○        |○       |○             |×        |
+|products.delete_url_release | ○        |○        |○             |×        |
+|products.add_screenshot | ○        |○        |○             |×        |
+|products.change_screenshot | ○        |○       |○             |×        |
+|products.delete_screenshot | ○        |○        |○             |×        |
+
+### オブジェクトパーミッション
+
+
+|パーミッション名                               | Seele | Nerv | Children | Wille |
+|--------------------------------------------------|---------|--------|-------------|--------|
+|products.change_product | C        |C       |C             |×        |
+|products.delete_product | C        |C        |C             |×        |
+|products.change_category | ○        |○       |×             |×        |
+|products.delete_category | ○        |○        |×             |×        |
+|products.change_platform | ○        |○       |×             |×        |
+|products.delete_platform | ○        |○        |×             |×        |
+|products.change_package_release | C        |C       |C             |×        |
+|products.delete_package_release | C        |C        |C             |×        |
+|products.change_url_release | C        |C       |C             |×        |
+|products.delete_url_release | C        |C        |C             |×        |
+|products.change_screenshot | C        |C       |C             |×        |
+|products.delete_screenshot | C        |C        |C             |×        |
+
+### 解説
+
+1アプリケーションにモデルが6つもあってヤバい。
+
+が、基本的にパーミッションの扱いはメチャクチャシンプル。
+まず、公開状態が存在しないため、全てのオブジェクトはpublicになる。
+
+category, platformはネルフのみ全て編集・削除可能
+その他の物は持ち主（管理者）のみ編集・削除可能。めっちゃシンプル
+
 
 ## projects
 
@@ -308,7 +361,7 @@ assign_roleはroleを変更する権限で、Seeleのみ可能である。これ
 カテゴリーはスタッフ以上が追加可能。ただし誰も削除はできない。これはProjectのカテゴリの未設定が許されないためである。
 
 
-### stars
+# stars
 
 ## モデルパーミッション
 
