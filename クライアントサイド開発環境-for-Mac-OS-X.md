@@ -11,7 +11,7 @@ $ curl -L git.io/nodebrew | perl - setup
 # nodeのインストール
 
 ```sh
-$ nodebrew install latest
+$ nodebrew install stable
 ```
 
 # 
