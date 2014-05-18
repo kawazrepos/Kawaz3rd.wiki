@@ -11,6 +11,7 @@ $ curl -L git.io/nodebrew | perl - setup
 # nodeのインストール
 
 ```sh
+$ nodebrew use v0.10.28
 $ nodebrew install stable
 ```
 
