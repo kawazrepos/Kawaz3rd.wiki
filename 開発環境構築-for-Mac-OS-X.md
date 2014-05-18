@@ -61,7 +61,7 @@ Githubからリポジトリをcloneしましょう。
 
 ```sh
 $ cd ~/
-$ git clone git@github.com:kawazrepos/third-impact.git
+$ git clone -b develop git@github.com:kawazrepos/third-impact.git
 ```
 
 ### TIPS : hubの導入
