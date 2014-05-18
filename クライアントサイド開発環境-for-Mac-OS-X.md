@@ -11,14 +11,13 @@ $ curl -L git.io/nodebrew | perl - setup
 # nodeのインストール
 
 ```sh
+$ nodebrew install-binary v0.10.28
 $ nodebrew use v0.10.28
-$ nodebrew install stable
 ```
 
 # 
 
 ```sh
-$ npm install -g coffee
-$ npm install -g less
-$ npm install gulp
+$ npm install
+$ npm start
 ```
