@@ -17,7 +17,7 @@ $ nodebrew install latest
 # 
 
 ```sh
-$ npm install -g coffee-script
+$ npm install -g coffee
 $ npm install -g less
 $ npm install gulp
 ```
