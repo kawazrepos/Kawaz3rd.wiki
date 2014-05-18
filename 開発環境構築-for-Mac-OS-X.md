@@ -126,6 +126,16 @@ $ python manage.py test kawaz
 
 ```sh
 $ python manage.py syncdb
+You just installed Django's auth system, which means you don't have any superusers defined.
+Would you like to create one now? (yes/no): yes
+Username: giginet # ユーザー名を入れる
+Email address: # 未入力でOK
+Password: # 好きなパスワード（Admin向けなのでhogeとか適当で良い）
+Password (again):
+Superuser created successfully.
+Installing custom SQL ...
+Installing indexes ...
+Installed 64 object(s) from 3 fixture(s)
 ```
 
 パスワードやユーザー名を聞かれるので入力しましょう（そのうちテストデータ作ります）
