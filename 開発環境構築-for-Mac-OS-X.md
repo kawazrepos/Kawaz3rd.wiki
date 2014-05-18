@@ -40,7 +40,7 @@ $ brew install brew-cask
 ```sh
 $ brew install pyenv
 $ brew install pyenv-virtualenv
-$ echo 'export PATH="$HOME/.pyenv/bin:$PATH"' >> ~/.bash_profile
+$ echo 'export PATH="$HOME/.pyenv/shims:$PATH"' >> ~/.bash_profile
 $ source ~/.bash_profile
 $ which pyenv
 > /usr/local/bin/pyenv
