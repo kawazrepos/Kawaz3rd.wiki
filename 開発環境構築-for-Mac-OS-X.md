@@ -101,6 +101,7 @@ $ pyenv virtualenvs # virtualenvが適応されているか確認する
 Pythonのパッケージ管理ツールである`pip`を用いてインストールします。`pyenv`を利用すると最初から`pip`が利用できます。お便利ですね。
 
 ```sh
+$ pip install 'django==1.6.2'
 $ pip install -r requirements.txt
 $ pip install -r requirements-test.txt
 ```
