@@ -61,7 +61,7 @@ Githubからリポジトリをcloneしましょう。
 
 ```sh
 $ cd ~/
-$ git clone -b develop git@github.com:kawazrepos/third-impact.git
+$ git clone -b develop --recursive git@github.com:kawazrepos/third-impact.git
 ```
 
 ### TIPS : hubの導入
@@ -101,9 +101,12 @@ $ pyenv virtualenvs # virtualenvが適応されているか確認する
 Pythonのパッケージ管理ツールである`pip`を用いてインストールします。`pyenv`を利用すると最初から`pip`が利用できます。お便利ですね。
 
 ```sh
+$ pip install "django==1.6.2"
 $ pip install -r requirements.txt
 $ pip install -r requirements-test.txt
 ```
+
+`django`は`tox`を使用する関係で、個別に導入する必要があります。何とかしたい。
 
 ## テストの実行
 
@@ -180,6 +183,21 @@ $ open ~/Application/PyCharm.app
 `http://localhost:8000/admin`でAdminページの利用ができます。
 
 ID/passwordは、データベースの初期化時に設定したものを利用してください。
+
+## デバッグ用のfixtureの導入
+
+デバッグ用にテストデータが用意されています。
+
+```sh
+$ python manage.py loaddata debug
+```
+
+でfixtureを導入できます。
+
+ただし、Fixtureを導入すると、初期化の時に作ったユーザーデータが上書きされ、テスト用のユーザーが作成されてしまいます。
+そのため、作成したユーザーに変わって、fixtureのユーザーでログインしてデバッグしてください。
+adminページに入るには、ユーザー名:system、パスワード:passwordでログインできます。
+
 
 ## FAQ
 
