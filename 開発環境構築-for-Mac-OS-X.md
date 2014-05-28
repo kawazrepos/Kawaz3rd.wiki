@@ -61,7 +61,7 @@ Githubからリポジトリをcloneしましょう。
 
 ```sh
 $ cd ~/
-$ git clone -b develop --recursive git@github.com:kawazrepos/third-impact.git
+$ git clone -b develop --recursive git@github.com:kawazrepos/Kawaz3rd.git
 ```
 
 ### TIPS : hubの導入
@@ -75,7 +75,7 @@ $ brew install hub
 導入することで、cloneやPull Requestが楽に行えるようになります。特にこの辺はよく使うので便利です
 
 ```sh
-$ git clone kawazrepos/third-impact # リポジトリをclone
+$ git clone kawazrepos/Kawaz3rd # リポジトリをclone
 $ git pull-request -b develop # 現在のブランチからdevelopへのPull Request作成
 $ git pull-request -b develop -i <issue_number>  # 同上。さらにissueに紐付ける
 ```
@@ -85,7 +85,7 @@ $ git pull-request -b develop -i <issue_number>  # 同上。さらにissueに紐
 `pyenv`を用いてvirtualenvを作成します。virtualenvを作成しておくと、ライブラリなどの環境がカプセル化でき、他の環境を汚さずにプロジェクトごとにライブラリを管理することができて便利です。
 
 ```sh
-$ cd third-impact
+$ cd Kawaz3rd
 $ python --version # バージョンが正しいか確認する
 > Python 3.3.3 
 $ pyenv virtualenv kawaz
