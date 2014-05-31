@@ -198,6 +198,38 @@ $ python manage.py loaddata debug
 そのため、作成したユーザーに変わって、fixtureのユーザーでログインしてデバッグしてください。
 adminページに入るには、ユーザー名:system、パスワード:passwordでログインできます。
 
+# 一度構築した開発環境を更新する
+
+## developをpullする
+
+最新版は develop ブランチに実装されています。
+
+```sh
+$ git checkout develop
+$ git pull
+```
+
+これで最新版が入ります。
+
+## 依存ライブラリを入れ直す
+
+サーバーサイドエンジニアの気分により、必要なライブラリが変わる可能性があります。
+
+その場合、下記を再実行してください。
+
+```sh
+$ pip install -r requirements.txt
+```
+
+## DBを作り直す
+
+最新版ではスキーマが変更されている可能性があります。何かおかしかったらDBを作り直しましょう
+
+```sh
+$ rm db.sqlite3 # 元のDBを削除する
+$ python manage.py syncdb --noinput
+$ python manage.py loaddata debug
+```
 
 ## FAQ
 
