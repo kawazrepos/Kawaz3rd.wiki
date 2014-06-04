@@ -5,13 +5,13 @@
 `Persona`には、通常のUserに加えて以下のようなフィールドが存在する。
 
 
-|フィールド名|型|概要|
-|------------------|---|------|
-|nickname      |varchar|ユーザーのニックネーム|
-|avatar           |varchar|ユーザーのプロフィール画像 |
-|gender          |varchar|ユーザーの性別。man/woman/unknown |
-|quotes           |varchar|ユーザーのムードメッセージ                 |
-|role                |varchar|ユーザーの役職(後述)                             |
+| フィールド名 | 型      | 概要                              |
+| ------------ | ------- | --------------------------------- |
+| nickname     | varchar | ユーザーのニックネーム            |
+| avatar       | varchar | ユーザーのプロフィール画像        |
+| gender       | varchar | ユーザーの性別。man/woman/unknown |
+| quotes       | varchar | ユーザーのムードメッセージ        |
+| role         | varchar | ユーザーの役職(後述)              |
 
 
 # role
@@ -35,23 +35,23 @@ Personaはroleを持ち、以下の5つのroleが存在する。概ね、権限�
 
 ## モデルパーミッション
 
-| 記号 | 説明 |
-|-------|--------|
-| ○      | そのモデルのオブジェクト**どれか一つでも**該当のパーミッションが存在する |
-| ×      | そのモデルのオブジェクト**全てに**該当のパーミッションが存在しない |
+| 記号 | 説明                                                                     |
+| ---- | --------                                                                 |
+| ○   | そのモデルのオブジェクト**どれか一つでも**該当のパーミッションが存在する |
+| ×   | そのモデルのオブジェクト**全てに**該当のパーミッションが存在しない       |
 
 ## オブジェクトパーミッション
 
-| 記号 | 説明 |
-|-------|--------|
-| ○      | そのモデルのオブジェクト**全てに**該当のパーミッションが存在する |
-| ×      | そのモデルのオブジェクト**全てに**該当のパーミッションが存在しない |
-| [A]uthor      | そのオブジェクトを所持している |
-| [C]ollaborator     | そのオブジェクトを所持、またはメンバーである |
-| [D]raft     | pub_stateがDraftである |
-| [P]ublic     |  そのオブジェクトのpub_stateがPublicである |
-| [I]nternal       |  そのオブジェクトのpub_stateがPublicまたはPrivateである |
-| [S]elf      | 操作者と対象者が同じである |
+| 記号           | 説明                                                               |
+| -------------- | ------------------------------------------------------------------ |
+| ○             | そのモデルのオブジェクト**全てに**該当のパーミッションが存在する   |
+| ×             | そのモデルのオブジェクト**全てに**該当のパーミッションが存在しない |
+| [A]uthor       | そのオブジェクトを所持している                                     |
+| [C]ollaborator | そのオブジェクトを所持、またはメンバーである                       |
+| [D]raft        | pub_stateがDraftである                                             |
+| [P]ublic       | そのオブジェクトのpub_stateがPublicである                          |
+| [I]nternal     | そのオブジェクトのpub_stateがPublicまたはPrivateである             |
+| [S]elf         | 操作者と対象者が同じである                                         |
 
 また、通常、addはオブジェクトパーミッションでは扱わない。
 
@@ -66,20 +66,20 @@ Personaはroleを持ち、以下の5つのroleが存在する。概ね、権限�
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|announcements.add_announcement | ○        |○        |×             |×        |
-|announcements.change_announcement | ○        |○        |×             |×        |
-|announcements.delete_announcement | ○        |○        |×             |×        |
-|announcements.view_announcement | ○        |○        |○             |○        |
+| パーミッション名                  | Seele     | Nerv     | Children      | Wille    |
+| --------------------------------- | --------- | -------- | ------------- | -------- |
+| announcements.add_announcement    | ○        | ○       | ×            | ×       |
+| announcements.change_announcement | ○        | ○       | ×            | ×       |
+| announcements.delete_announcement | ○        | ○       | ×            | ×       |
+| announcements.view_announcement   | ○        | ○       | ○            | ○       |
 
 ### オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|announcements.change_announcement | ○        |○        |×             |×        |
-|announcements.delete_announcement | ○        |○        |×             |×        |
-|announcements.view_announcement | ○        |○        |I             |P        |
+| パーミッション名                  | Seele     | Nerv     | Children      | Wille    |
+| --------------------------------- | --------- | -------- | ------------- | -------- |
+| announcements.change_announcement | ○        | ○       | ×            | ×       |
+| announcements.delete_announcement | ○        | ○       | ×            | ×       |
+| announcements.view_announcement   | ○        | ○       | I             | P        |
 
 ### 解説
 
@@ -93,26 +93,26 @@ ViewはWilleはProtected/Draftを閲覧できない。スタッフはDraftでも
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|blogs.add_entry | ○        |○        |○             |×        |
-|blogs.change_entry | ○        |○       |○             |×        |
-|blogs.delete_entry | ○        |○        |○             |×        |
-|blogs.view_entry | ○        |○        |○             |○        |
-|blogs.add_category | ○        |○        |○             |×        |
-|blogs.change_category | ○        |○        |○             |×        |
-|blogs.delete_category | ○        |○        |○             |×        |
+| パーミッション名      | Seele     | Nerv     | Children      | Wille    |
+| --------------------- | --------- | -------- | ------------- | -------- |
+| blogs.add_entry       | ○        | ○       | ○            | ×       |
+| blogs.change_entry    | ○        | ○       | ○            | ×       |
+| blogs.delete_entry    | ○        | ○       | ○            | ×       |
+| blogs.view_entry      | ○        | ○       | ○            | ○       |
+| blogs.add_category    | ○        | ○       | ○            | ×       |
+| blogs.change_category | ○        | ○       | ○            | ×       |
+| blogs.delete_category | ○        | ○       | ○            | ×       |
 
 ### オブジェクトパーミッション
 
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|blogs.change_entry | A        |A       |A             |×        |
-|blogs.delete_entry | A        |A        |A             |×        |
-|blogs.view_entry | I or (D and A)        |I or (D and A)        | I or (D and A)             |P        |
-|blogs.change_category | A        |A        |A             |×        |
-|blogs.delete_category | A        |A        |A             |×        |
+| パーミッション名      | Seele          | Nerv           | Children       | Wille    |
+| --------------------- | ---------      | --------       | -------------  | -------- |
+| blogs.change_entry    | A              | A              | A              | ×       |
+| blogs.delete_entry    | A              | A              | A              | ×       |
+| blogs.view_entry      | I or (D and A) | I or (D and A) | I or (D and A) | P        |
+| blogs.change_category | A              | A              | A              | ×       |
+| blogs.delete_category | A              | A              | A              | ×       |
 
 ### 解説
 
@@ -129,25 +129,25 @@ ViewはWilleはProtected/Draftを閲覧できない。スタッフはDraftでも
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|events.add_event | ○        |○        |○             |×        |
-|events.change_event | ○        |○       |○             |×        |
-|events.delete_event | ○        |○        |○             |×        |
-|events.view_event | ○        |○        |○             |○        |
-|events.attend_event | ○        |○        |○             |○        |
-|events.quit_event | ○        |○        |○             |○        |
+| パーミッション名    | Seele     | Nerv     | Children      | Wille    |
+| ------------------- | --------- | -------- | ------------- | -------- |
+| events.add_event    | ○        | ○       | ○            | ×       |
+| events.change_event | ○        | ○       | ○            | ×       |
+| events.delete_event | ○        | ○       | ○            | ×       |
+| events.view_event   | ○        | ○       | ○            | ○       |
+| events.attend_event | ○        | ○       | ○            | ○       |
+| events.quit_event   | ○        | ○       | ○            | ○       |
 
 
 ### オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|events.change_event | A        |A       |A             |×        |
-|events.delete_event | A        |A        |A             |×        |
-|events.view_event | I or (D and A)        |I or (D and A)        |I or (D and A)             |P        |
-|events.attend_event | I and S        |I and S        |I and S             |P and S        |
-|events.quit_event | I and (S or A)       |I and (S or A)       |I and (S or A)  |P and (S or A)  |
+| パーミッション名    | Seele          | Nerv           | Children       | Wille          |
+| ------------------- | ---------      | --------       | -------------  | --------       |
+| events.change_event | A              | A              | A              | ×             |
+| events.delete_event | A              | A              | A              | ×             |
+| events.view_event   | I or (D and A) | I or (D and A) | I or (D and A) | P              |
+| events.attend_event | I and S        | I and S        | I and S        | P and S        |
+| events.quit_event   | I and (S or A) | I and (S or A) | I and (S or A) | P and (S or A) |
 
 ### 解説
 
@@ -176,39 +176,39 @@ WilleはPublicなイベントに自分が参加可能
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|profiles.add_profile | ○        |○        |○             |×        |
-|profiles.change_profile | ○        |○       |○             |×        |
-|profiles.delete_profile | ×        |×        |×             |×        |
-|profiles.view_profile | ○        |○        |○             |○        |
-|profiles.add_skill | ○        |○        |×             |×        |
-|profiles.change_skill | ○        |○        |×             |×        |
-|profiles.delete_skill | ○        |○        |×             |×        |
-|profiles.add_service | ○        |○        |×             |×        |
-|profiles.change_service | ○        |○        |×             |×        |
-|profiles.delete_service | ○        |○        |×             |×        |
-|profiles.add_account | ○        |○        |○             |×        |
-|profiles.change_account | ○        |○        |○             |×        |
-|profiles.delete_account | ○        |○        |○             |×        |
-|profiles.view_account | ○        |○        |○             |○        |
+| パーミッション名        | Seele     | Nerv     | Children      | Wille    |
+| ----------------------- | --------- | -------- | ------------- | -------- |
+| profiles.add_profile    | ○        | ○       | ○            | ×       |
+| profiles.change_profile | ○        | ○       | ○            | ×       |
+| profiles.delete_profile | ×        | ×       | ×            | ×       |
+| profiles.view_profile   | ○        | ○       | ○            | ○       |
+| profiles.add_skill      | ○        | ○       | ×            | ×       |
+| profiles.change_skill   | ○        | ○       | ×            | ×       |
+| profiles.delete_skill   | ○        | ○       | ×            | ×       |
+| profiles.add_service    | ○        | ○       | ×            | ×       |
+| profiles.change_service | ○        | ○       | ×            | ×       |
+| profiles.delete_service | ○        | ○       | ×            | ×       |
+| profiles.add_account    | ○        | ○       | ○            | ×       |
+| profiles.change_account | ○        | ○       | ○            | ×       |
+| profiles.delete_account | ○        | ○       | ○            | ×       |
+| profiles.view_account   | ○        | ○       | ○            | ○       |
 
 
 
 ### オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|profiles.change_profile | A        |A       |A             |×        |
-|profiles.delete_profile | ×        |×        |×             |×        |
-|profiles.view_profile | ○        |○        |○             |P        |
-|profiles.change_skill | ○        |○        |×             |×        |
-|profiles.delete_skill | ○        |○        |×             |×        |
-|profiles.change_service | ○        |○        |×             |×        |
-|profiles.delete_service | ○        |○        |×             |×        |
-|profiles.change_account | A        |A        |A             |×        |
-|profiles.delete_account | A        |A        |A             |×        |
-|profiles.view_account | ○        |○        |○             |P        |
+| パーミッション名        | Seele     | Nerv     | Children      | Wille    |
+| ----------------------- | --------- | -------- | ------------- | -------- |
+| profiles.change_profile | A         | A        | A             | ×       |
+| profiles.delete_profile | ×        | ×       | ×            | ×       |
+| profiles.view_profile   | ○        | ○       | ○            | P        |
+| profiles.change_skill   | ○        | ○       | ×            | ×       |
+| profiles.delete_skill   | ○        | ○       | ×            | ×       |
+| profiles.change_service | ○        | ○       | ×            | ×       |
+| profiles.delete_service | ○        | ○       | ×            | ×       |
+| profiles.change_account | A         | A        | A             | ×       |
+| profiles.delete_account | A         | A        | A             | ×       |
+| profiles.view_account   | ○        | ○       | ○            | P        |
 
 ### 解説
 
@@ -230,25 +230,25 @@ Accountは作成者のみが削除可能。閲覧権限は同様。
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|personas.add_persona | ○        |○        |×             |×        |
-|personas.change_persona | ○        |○       |○             |×        |
-|personas.delete_persona | ×        |×        |×             |×        |
-|personas.view_persona | ○        |○        |○             |○        |
-|personas.activate_persona | ○        |○        |×             |×        |
-|personas.assign_role_persona | ○        |×        |×             |×        |
+| パーミッション名             | Seele     | Nerv     | Children      | Wille    |
+| ---------------------------- | --------- | -------- | ------------- | -------- |
+| personas.add_persona         | ○        | ○       | ×            | ×       |
+| personas.change_persona      | ○        | ○       | ○            | ×       |
+| personas.delete_persona      | ×        | ×       | ×            | ×       |
+| personas.view_persona        | ○        | ○       | ○            | ○       |
+| personas.activate_persona    | ○        | ○       | ×            | ×       |
+| personas.assign_role_persona | ○        | ×       | ×            | ×       |
 
 
 ### オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|personas.change_persona | A        |A       |A             |×        |
-|personas.delete_persona | ×        |×        |×             |×        |
-|personas.view_persona | ○        |○        |○※            |○※        |
-|personas.activate_persona | ○    |!S        |×             |×        |
-|personas.assign_role_persona | ○        |×        |×             |×        |
+| パーミッション名             | Seele     | Nerv     | Children      | Wille    |
+| ---------------------------- | --------- | -------- | ------------- | -------- |
+| personas.change_persona      | A         | A        | A             | ×       |
+| personas.delete_persona      | ×        | ×       | ×            | ×       |
+| personas.view_persona        | ○        | ○       | ○※          | ○※     |
+| personas.activate_persona    | ○        | !S       | ×            | ×       |
+| personas.assign_role_persona | ○        | ×       | ×            | ×       |
 
 ### 解説
 
@@ -267,44 +267,44 @@ assign_roleはroleを変更する権限で、Seeleのみ可能である。これ
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|products.add_product | ○        |○        |○             |×        |
-|products.change_product | ○        |○       |○             |×        |
-|products.delete_product | ○        |○        |○             |×        |
-|products.add_category | ○        |○        |×             |×        |
-|products.change_category | ○        |○       |×             |×        |
-|products.delete_category | ○        |○        |×             |×        |
-|products.add_platform | ○        |○        |×             |×        |
-|products.change_platform | ○        |○       |×             |×        |
-|products.delete_platform | ○        |○        |×             |×        |
-|products.add_package_release | ○        |○        |○             |×        |
-|products.change_package_release | ○        |○       |○             |×        |
-|products.delete_package_release | ○        |○        |○             |×        |
-|products.add_url_release | ○        |○        |○             |×        |
-|products.change_url_release | ○        |○       |○             |×        |
-|products.delete_url_release | ○        |○        |○             |×        |
-|products.add_screenshot | ○        |○        |○             |×        |
-|products.change_screenshot | ○        |○       |○             |×        |
-|products.delete_screenshot | ○        |○        |○             |×        |
+| パーミッション名                | Seele     | Nerv     | Children      | Wille    |
+| ------------------------------- | --------- | -------- | ------------- | -------- |
+| products.add_product            | ○        | ○       | ○            | ×       |
+| products.change_product         | ○        | ○       | ○            | ×       |
+| products.delete_product         | ○        | ○       | ○            | ×       |
+| products.add_category           | ○        | ○       | ×            | ×       |
+| products.change_category        | ○        | ○       | ×            | ×       |
+| products.delete_category        | ○        | ○       | ×            | ×       |
+| products.add_platform           | ○        | ○       | ×            | ×       |
+| products.change_platform        | ○        | ○       | ×            | ×       |
+| products.delete_platform        | ○        | ○       | ×            | ×       |
+| products.add_package_release    | ○        | ○       | ○            | ×       |
+| products.change_package_release | ○        | ○       | ○            | ×       |
+| products.delete_package_release | ○        | ○       | ○            | ×       |
+| products.add_url_release        | ○        | ○       | ○            | ×       |
+| products.change_url_release     | ○        | ○       | ○            | ×       |
+| products.delete_url_release     | ○        | ○       | ○            | ×       |
+| products.add_screenshot         | ○        | ○       | ○            | ×       |
+| products.change_screenshot      | ○        | ○       | ○            | ×       |
+| products.delete_screenshot      | ○        | ○       | ○            | ×       |
 
 ### オブジェクトパーミッション
 
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|products.change_product | C        |C       |C             |×        |
-|products.delete_product | C        |C        |C             |×        |
-|products.change_category | ○        |○       |×             |×        |
-|products.delete_category | ○        |○        |×             |×        |
-|products.change_platform | ○        |○       |×             |×        |
-|products.delete_platform | ○        |○        |×             |×        |
-|products.change_package_release | C        |C       |C             |×        |
-|products.delete_package_release | C        |C        |C             |×        |
-|products.change_url_release | C        |C       |C             |×        |
-|products.delete_url_release | C        |C        |C             |×        |
-|products.change_screenshot | C        |C       |C             |×        |
-|products.delete_screenshot | C        |C        |C             |×        |
+| パーミッション名                | Seele     | Nerv     | Children      | Wille    |
+| ------------------------------- | --------- | -------- | ------------- | -------- |
+| products.change_product         | C         | C        | C             | ×       |
+| products.delete_product         | C         | C        | C             | ×       |
+| products.change_category        | ○        | ○       | ×            | ×       |
+| products.delete_category        | ○        | ○       | ×            | ×       |
+| products.change_platform        | ○        | ○       | ×            | ×       |
+| products.delete_platform        | ○        | ○       | ×            | ×       |
+| products.change_package_release | C         | C        | C             | ×       |
+| products.delete_package_release | C         | C        | C             | ×       |
+| products.change_url_release     | C         | C        | C             | ×       |
+| products.delete_url_release     | C         | C        | C             | ×       |
+| products.change_screenshot      | C         | C        | C             | ×       |
+| products.delete_screenshot      | C         | C        | C             | ×       |
 
 ### 解説
 
@@ -321,29 +321,29 @@ category, platformはネルフのみ全て編集・削除可能
 
 ### モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|projects.add_project | ○        |○        |○             |×        |
-|projects.change_project | ○        |○       |○             |×        |
-|projects.delete_project | ○        |○        |○             |×        |
-|projects.view_project | ○        |○        |○             |○        |
-|projects.join_project | ○        |○        |○             |×        |
-|projects.quit_project | ○        |○        |○             |×        |
-|projects.add_category | ○        |○        |×             |×        |
-|projects.change_category | ○        |○       |×             |×        |
-|projects.delete_category | ×        |×        |×             |×        |
+| パーミッション名         | Seele     | Nerv     | Children      | Wille    |
+| ------------------------ | --------- | -------- | ------------- | -------- |
+| projects.add_project     | ○        | ○       | ○            | ×       |
+| projects.change_project  | ○        | ○       | ○            | ×       |
+| projects.delete_project  | ○        | ○       | ○            | ×       |
+| projects.view_project    | ○        | ○       | ○            | ○       |
+| projects.join_project    | ○        | ○       | ○            | ×       |
+| projects.quit_project    | ○        | ○       | ○            | ×       |
+| projects.add_category    | ○        | ○       | ×            | ×       |
+| projects.change_category | ○        | ○       | ×            | ×       |
+| projects.delete_category | ×        | ×       | ×            | ×       |
 
 ### オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|projects.change_project | C        |C       |C             |×        |
-|projects.delete_project | A        |A        |A             |×        |
-|projects.view_project | I or C        |I or C        |I or C             |P        |
-|projects.join_project | I and (S or C)        |I and (S or C)        |I and (S or C)             |×        |
-|projects.quit_project | I and (S or A)        |I and (S or A)        |I and (S or A)             |×        |
-|projects.change_category | ○        |○       |×             |×        |
-|projects.delete_category | ×        |×        |×             |×        |
+| パーミッション名         | Seele          | Nerv           | Children       | Wille    |
+| ------------------------ | ---------      | --------       | -------------  | -------- |
+| projects.change_project  | C              | C              | C              | ×       |
+| projects.delete_project  | A              | A              | A              | ×       |
+| projects.view_project    | I or C         | I or C         | I or C         | P        |
+| projects.join_project    | I and (S or C) | I and (S or C) | I and (S or C) | ×       |
+| projects.quit_project    | I and (S or A) | I and (S or A) | I and (S or A) | ×       |
+| projects.change_category | ○             | ○             | ×             | ×       |
+| projects.delete_category | ×             | ×             | ×             | ×       |
 
 ### 解説
 
@@ -365,35 +365,36 @@ category, platformはネルフのみ全て編集・削除可能
 
 ## モデルパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|stars.add_star | ○        |○        |○             |×        |
-|stars.change_star | ×        |×       |×             |×        |
-|stars.delete_star | ○        |○        |○             |×        |
-|stars.view_star | ○        |○        |○             |○        |
+| パーミッション名  | Seele     | Nerv     | Children      | Wille    |
+| ----------------- | --------- | -------- | ------------- | -------- |
+| stars.add_star    | ※        | ※       | ※            | ×       |
+| stars.change_star | ×        | ×       | ×            | ×       |
+| stars.delete_star | ○        | ○       | ○            | ×       |
+| stars.view_star   | ○        | ○       | ○            | ○       |
 
 ## オブジェクトパーミッション
 
-|パーミッション名                               | Seele | Nerv | Children | Wille |
-|--------------------------------------------------|---------|--------|-------------|--------|
-|stars.change_star | ×        |×       |×             |×        |
-|stars.delete_star | ※        |※        |※             |×        |
-|stars.view_star | ※        |※        |※             |※        |
+| パーミッション名  | Seele     | Nerv     | Children      | Wille    |
+| ----------------- | --------- | -------- | ------------- | -------- |
+| stars.change_star | ×        | ×       | ×            | ×       |
+| stars.delete_star | ※        | ※       | ※            | ×       |
+| stars.view_star   | ※        | ※       | ※            | ※       |
 
-閲覧権限については複雑なので解説参照
+※ がついた権限については複雑なので解説を参照
 
 ### 解説
+基本的には以下のルールに従う
 
-Children以上なら追加削除できて、閲覧権限は無し。シンプル。
+1.  Children 以上がスターの追加・削除が可能
+2.  一切の変更は不可
+3.  閲覧権限を持たないオブジェクトに対しては追加・閲覧・削除が出来ない
+4.  基本的に削除は自身が所有するスターのみ可能
+5.  自分が編集権限を所有するオブジェクトについたスターは自身が所有者でなくても削除可能
 
-ただし、一切の変更ができない。
-
-の予定だったが、仕様変更により一挙に一番複雑なpermissionモデルに。
-
-閲覧、削除権限がGenericRelation先のオブジェクトによって変更されるようになった。
-
-view_starについては、基本的にStarに閲覧権限はなく、誰でも見えるが、
-Starがついた先のオブジェクト（例えばブログ記事）がprotectedで、anonymousがAPI叩いたときにその記事についてるスターが取れてしまうのは問題なので、Starがついた先のview権限があれば、それに依存、なければ常に見られるという仕様になっている。
-
-deleteは逆に制限が緩和され、自分が作ったStarでなくとも、Starがついた先の編集権限(app_label.change_mdoel)があれば他人の付けたStarを消せるようになった。（はてなスターと同様）
-例えば、自分のブログ記事に他人がスターを付けたとき、削除できるのは、スターを付けた本人と、ブログ記事の作者である。
+閲覧権限を持たないオブジェクトにスターを付加することは権限レベルで制限されている。
+また、同様に閲覧権限を持たないオブジェクトについたスターを削除することも出来ない。
+これは閲覧権限を持たないオブジェクトについたスターの閲覧権限を持たないことに起因する。
+具体的に説明すると、閲覧権限を持たないオブジェクトに付いているスターは、そのオブジェクトに由来する引用（`quote`）を持つ可能性が存在する。
+これはセキュリティ的に問題があるため、スターの閲覧権限は付加対象オブジェクトの閲覧権限に左右される。
+それに伴い、スターの付加・削除権限も決定される。
+なお、付加先のオブジェクトに閲覧権限という概念が存在しない場合は、常に閲覧可能（メンバーの場合は追加・削除も可能）。
