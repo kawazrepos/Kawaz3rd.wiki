@@ -367,7 +367,7 @@ category, platformはネルフのみ全て編集・削除可能
 
 | パーミッション名  | Seele     | Nerv     | Children      | Wille    |
 | ----------------- | --------- | -------- | ------------- | -------- |
-| stars.add_star    | ※        | ※       | ※            | ×       |
+| stars.add_star    | ○        | ○       | ○            | ×       |
 | stars.change_star | ×        | ×       | ×            | ×       |
 | stars.delete_star | ○        | ○       | ○            | ×       |
 | stars.view_star   | ○        | ○       | ○            | ○       |
@@ -376,6 +376,7 @@ category, platformはネルフのみ全て編集・削除可能
 
 | パーミッション名  | Seele     | Nerv     | Children      | Wille    |
 | ----------------- | --------- | -------- | ------------- | -------- |
+| stars.add_star    | ※        | ※       | ※            | ×       | 
 | stars.change_star | ×        | ×       | ×            | ×       |
 | stars.delete_star | ※        | ※       | ※            | ×       |
 | stars.view_star   | ※        | ※       | ※            | ※       |
