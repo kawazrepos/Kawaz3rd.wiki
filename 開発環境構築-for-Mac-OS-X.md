@@ -31,6 +31,17 @@ $ brew tap phinze/cask # Install Homebrew Cask
 $ brew install brew-cask 
 ```
 
+## 依存ライブラリのインストール
+
+Python製の画像処理ライブラリ`Pillow`を使うために必要な依存ライブラリを導入します。
+全部Homebrewで入るので一発でOK
+
+c.f. [Installation — Pillow v2.4.0 (PIL fork)](http://pillow.readthedocs.org/en/latest/installation.html#mac-os-x-installation)
+
+```sh
+$ brew install libtiff libjpeg webp little-cms2
+```
+
 ## pyenv, pyenv-virtualenvのインストール
 
 `Kawaz`では、Python環境の構築に`pyenv`の利用を強くオススメしています。
