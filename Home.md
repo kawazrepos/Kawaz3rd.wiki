@@ -1,9 +1,11 @@
 Kawaz 3rd 開発に関係する資料です。
 
 
-
-# 開発に携わる人向け
+# 企画
 - [[初期企画まとめ]]
+- [ページ一覧](https://docs.google.com/spreadsheets/d/1eLpOAZ59UCCzW6BdC5Pq3BQDUj7pz_ghx2ehirnesCI/edit#gid=0)
+
+# 環境構築
 - [[開発環境構築 for Mac OS X]]
 - [[クライアントサイド開発環境 for Mac OS X]]
 
