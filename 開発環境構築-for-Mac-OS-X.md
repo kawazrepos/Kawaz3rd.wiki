@@ -156,6 +156,10 @@ Installed 64 object(s) from 3 fixture(s)
 
 ## サーバーの起動
 
+その前にGulpの導入が必要です
+
+[クライアントサイド開発環境 for Mac OS X · kawazrepos/Kawaz3rd Wiki](https://github.com/kawazrepos/Kawaz3rd/wiki/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A4%E3%83%89%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83-for-Mac-OS-X)
+
 ```sh
 $ honcho start -f Procfile.dev
 ```
@@ -239,8 +243,18 @@ $ pip install -r requirements.txt
 ```sh
 $ rm db.sqlite3 # 元のDBを削除する
 $ python manage.py syncdb --noinput
+$ python manage.py loaddata production
 $ python manage.py loaddata debug
 ```
+
+また、syncdb用のお便利スクリプトを作りました。
+
+```sh
+$ python util/syncdb.py
+Do you want to delete this file? [Y/other]
+```
+
+これを実行すると、既存のdb.sqlite3を削除し、新しくsyncdbしてfixtureを読み込んでくれます。
 
 ## FAQ
 
