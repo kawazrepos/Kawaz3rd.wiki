@@ -52,15 +52,12 @@ quotesはブラウザでユーザーが現在選択しているテキストをqu
 `{% if user has_perm "stars.add_star" of object %}`でチェックできる。この場合はスターを付けるボタンを表示し、そうじゃない場合はボタンを表示しない。
 
 ```
-{% load permission %}
-{% if user has_perm "stars.add_star" of object %}
+{% if user has "stars.add_star" of object %}
 スターつけれる
 {% else %}
 スターつけれない
 {% endif %}
 ```
-
-このテンプレートタグの仕様には`{% load permission %}`が必要
 
 ## スターを消す
 
