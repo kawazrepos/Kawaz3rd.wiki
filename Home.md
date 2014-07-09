@@ -1,5 +1,8 @@
 Kawaz 3rd 開発に関係する資料です。
 
+# リンク
+- [Kawaz Redmine](http://redmine.kawaz.org/projects/third-impact) : Issue管理等
+
 
 # 企画
 - [[初期企画まとめ]]
