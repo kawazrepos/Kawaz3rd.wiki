@@ -5,6 +5,8 @@ Kawaz 3rd 開発に関係する資料です。
 
 
 # 企画
+
+- [サイトマップ](https://cacoo.com/diagrams/PaxINvT3yzMYK8Cx)
 - [[初期企画まとめ]]
 - [ページ一覧](https://docs.google.com/spreadsheets/d/1eLpOAZ59UCCzW6BdC5Pq3BQDUj7pz_ghx2ehirnesCI/edit#gid=0)
 
