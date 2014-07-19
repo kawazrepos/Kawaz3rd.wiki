@@ -29,7 +29,7 @@ $ nodebrew use v0.10.28
 npm(node package manager)というnode製のライブラリを簡単に導入するツールを使って依存パッケージを導入します。
 
 ```sh
-$ cd ~/third-impact
+$ cd ~/Kawaz3rd
 $ npm install
 ```
 
