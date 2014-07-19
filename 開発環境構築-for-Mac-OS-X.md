@@ -62,8 +62,8 @@ $ which pyenv
 `Kawaz3rd`は現時点でPython3.3.3での開発を前提にしております。
 
 ```sh
-$ pyenv install 3.3.3
-$ pyenv global 3.3.3
+$ pyenv install 3.3.5
+$ pyenv global 3.3.5
 ```
 
 ## リポジトリのclone
@@ -98,7 +98,7 @@ $ git pull-request -b develop -i <issue_number>  # 同上。さらにissueに紐
 ```sh
 $ cd Kawaz3rd
 $ python --version # バージョンが正しいか確認する
-> Python 3.3.3 
+> Python 3.3.5
 $ pyenv virtualenv kawaz
 $ pyenv local kawaz
 $ pyenv virtualenvs # virtualenvが適応されているか確認する
@@ -112,7 +112,7 @@ $ pyenv virtualenvs # virtualenvが適応されているか確認する
 Pythonのパッケージ管理ツールである`pip`を用いてインストールします。`pyenv`を利用すると最初から`pip`が利用できます。お便利ですね。
 
 ```sh
-$ pip install "django==1.6.2"
+$ pip install "django==1.6.5"
 $ pip install -r requirements.txt
 $ pip install -r requirements-test.txt
 ```
@@ -139,30 +139,40 @@ $ python manage.py test kawaz
 ## データベースの初期化
 
 ```sh
-$ python manage.py syncdb
-You just installed Django's auth system, which means you don't have any superusers defined.
-Would you like to create one now? (yes/no): yes
-Username: giginet # ユーザー名を入れる
-Email address: # 未入力でOK
-Password: # 好きなパスワード（Admin向けなのでhogeとか適当で良い）
-Password (again):
-Superuser created successfully.
-Installing custom SQL ...
-Installing indexes ...
-Installed 64 object(s) from 3 fixture(s)
+$ cd ~/Kawaz3rd
+$ python util/syncdb.py
 ```
 
-パスワードやユーザー名を聞かれるので入力しましょう（そのうちテストデータ作ります）
+これを実行すると、以下の操作をまとめて行ってくれます
 
-## サーバーの起動
+- databaseの初期化
+- fixtureの読み込み
+- RecentActivityの取得
 
-その前にGulpの導入が必要です
+## クライアントサイドの環境構築
 
 [クライアントサイド開発環境 for Mac OS X · kawazrepos/Kawaz3rd Wiki](https://github.com/kawazrepos/Kawaz3rd/wiki/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A4%E3%83%89%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83-for-Mac-OS-X)
+
+## CoffeeScript/LESSのビルド
+
+初回起動時のみ明示的にビルドしてあげる必要がある
+
+```sh
+$ npm run build
+```
+
+## サーバーの起動
 
 ```sh
 $ honcho start -f Procfile.dev
 ```
+
+これを実行すると
+
+- Kawaz3rdの起動(`python manage.py syncdb`)
+- gulpの起動(`npm run`)
+
+が同時に実行されます。
 
 これで正常にKawazが動き出します！
 
