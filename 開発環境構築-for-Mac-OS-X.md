@@ -115,6 +115,7 @@ Pythonのパッケージ管理ツールである`pip`を用いてインストー
 $ pip install "django==1.6.5"
 $ pip install -r requirements.txt
 $ pip install -r requirements-test.txt
+$ pyenv rehash
 ```
 
 `django`は`tox`を使用する関係で、個別に導入する必要があります。何とかしたい。
@@ -278,5 +279,5 @@ PyCharm > Preferences > Project Interpreter > Python Interpreterで、`~/.pyenv/
 
 ```sh
 $ cd `pyenv root`/versions # ~/.pyenv/versions
-$ cp -f 3.3.3/bin/python kawaz/bin/python3.3
+$ cp -f 3.3.3/bin/python kawaz/bin/python3.5
 ```
