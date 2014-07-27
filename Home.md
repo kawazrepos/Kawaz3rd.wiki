@@ -13,6 +13,7 @@ Kawaz 3rd 開発に関係する資料です。
 # 環境構築
 - [[開発環境構築 for Mac OS X]]
 - [[クライアントサイド開発環境 for Mac OS X]]
+- [[django-heystack + ElasticSearch + Kuromojiで日本語全文検索]]
 
 # デザイン
 
