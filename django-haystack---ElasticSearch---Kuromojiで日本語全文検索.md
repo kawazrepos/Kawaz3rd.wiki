@@ -26,20 +26,33 @@ Java(TM) SE Runtime Environment (build 1.8.0xxx)
 $ brew install elasticsearch
 ```
 
+ここでは1.3.0を入れている。バージョンが変わると、Kuromojiのバージョンも変わるかも。（後述）
+
 ## Kuromojiのインストール
 
-Kuromojiとは、日本語向けの正規表現ライブラリ
+Kuromojiとは、日本語向けの形態素解析ライブラリ
 
 [ElasticSearch で kuromoji を使う (ES 0.90.Beta1 + kuromoji 1.2.0篇) - Qiita](http://qiita.com/hotchpotch/items/134b049a59fe396c9475)
 
 ```sh
-$ cd /usr/local/Cellar/elasticsearch/1.2.1 # バージョン1.2.1の場合。バージョンによってPATHが変わるので注意！
-$ bin/plugin -install elasticsearch/elasticsearch-analysis-kuromoji/2.2.0 # 2.2.0なら動いたけど、他のバージョン入れるとハマるので注意！
+$ cd /usr/local/Cellar/elasticsearch/1.3.0 # バージョン1.2.1の場合。バージョンによってPATHが変わるので注意！
+$ bin/plugin -install elasticsearch/elasticsearch-analysis-kuromoji/2.3.0 # 必ず2.3.0(後述)
 ```
 
 これだけでKuromojiが自動的に使われるようになる。
 
-なぜかKuromojiの`2.2.0`じゃないとTokenizerで死ぬ。`2.1.0`でも、なぜか`2.3.0`でもダメ。
+<s>なぜかKuromojiの`2.2.0`じゃないとTokenizerで死ぬ。`2.1.0`でも、なぜか`2.3.0`でもダメ。</s>
+
+どうやらKuromojiとElasticsearchのバージョンがちゃんとあっていないとエラー吐くらしい。
+
+以下の環境では動くことを確認。
+
+|Elasticsearch | Kuromoji|
+|--------------|---------|
+| 1.2.1        | 2.2.0   |
+| 1.3.0        | 2.3.0   |
+
+両者のバージョンが一致していないと、`rebuild_index`の際に何かJavaのエラー吐いて死ぬので注意すべし。
 
 参考：
 
@@ -63,15 +76,19 @@ $ pip install --upgrade -r requirements.txt
 今のDBのデータをインデックス化してあげる必要がある
 
 ```sh
+$ elasticsearch # index作成前に起動する必要がある
 $ python manage.py rebuild_index --noinput # --noinput付けないとハマるので注意！（後述）
 $ python manage.py update_index
 ```
 
-これで上手くインデックスがアップデートされたはず
+これで上手くインデックスがアップデートされたはず。終わったらelasticsearchを停止させても良い。
 
 haystackのバグで、Python3で動かすときは`--noinput`を付けないと動かない。
 
 結構前に直ってるのにまだ正式版にmergeされてなくて地獄っぽい。
+
+`manage.py`と、`elasticsearch`両方のログを見ること。`manage.py`で上手く行ってても`elasticsearch`がJavaのエラー吐いてることがある。
+
 
 [Haystack 2.1 with python 3.3.2 and Django 1.6 · Issue #902 · toastdriven/django-haystack](https://github.com/toastdriven/django-haystack/issues/902)
 
