@@ -1,6 +1,6 @@
 # 全文検索の環境構築
 
-Java製サーチエンジンの「![ElasticSearch](http://www.elasticsearch.org/)」を使ってKawazポータルを日本語全文検索できるようにします。
+Java製サーチエンジンの「[ElasticSearch](http://www.elasticsearch.org/)」を使ってKawazポータルを日本語全文検索できるようにします。
 
 例の如くMac向けに書いているので、その他の環境ではがんばってください
 
