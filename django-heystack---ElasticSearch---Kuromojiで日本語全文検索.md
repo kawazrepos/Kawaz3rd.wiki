@@ -34,10 +34,18 @@ Kuromojiとは、日本語向けの正規表現ライブラリ
 
 ```sh
 $ cd /usr/local/Cellar/elasticsearch/1.2.1 # バージョン1.2.1の場合。バージョンによってPATHが変わるので注意！
-$ bin/plugin -install elasticsearch/elasticsearch-analysis-kuromoji/2.1.0 # 2.1.0なら動いたけど、古いバージョン入れるとハマるので注意！
+$ bin/plugin -install elasticsearch/elasticsearch-analysis-kuromoji/2.2.0 # 2.2.0なら動いたけど、他のバージョン入れるとハマるので注意！
 ```
 
 これだけでKuromojiが自動的に使われるようになる。
+
+なぜかKuromojiの`2.2.0`じゃないとTokenizerで死ぬ。`2.1.0`でも、なぜか`2.3.0`でもダメ。
+
+参考：
+
+[MongoDB+Elasticsearchで全文検索をする（失敗） - エロサイトの作り方](http://hentai-kun.hatenablog.jp/entry/2014/06/15/000000)
+
+[MongoDB+Elasticsearchで全文検索をする（リトライ） - エロサイトの作り方](http://hentai-kun.hatenablog.jp/entry/2014/06/17/000000)
 
 古い資料だと、この後`elasticsearch.yml`の変更が必要だと書いているが、最近のやつだと初期設定でもインストールされていればKuromojiを使ってくれる。
 
