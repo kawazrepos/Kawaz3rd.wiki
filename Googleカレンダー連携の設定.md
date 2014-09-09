@@ -2,7 +2,7 @@
 
 ### 1 GoogleカレンダーAPIの認証情報をセットする
 
-![Google Developers Console](https://console.developers.google.com/)から`client_secret.json`を取得し、
+[Google Developers Console](https://console.developers.google.com/)から`client_secret.json`を取得し、
 
 `src/kawaz/config/gcal/client_secrets.json`に保存する。
 
