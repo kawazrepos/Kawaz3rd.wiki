@@ -112,7 +112,7 @@ $ pyenv virtualenvs # virtualenvが適応されているか確認する
 Pythonのパッケージ管理ツールである`pip`を用いてインストールします。`pyenv`を利用すると最初から`pip`が利用できます。お便利ですね。
 
 ```sh
-$ pip install "django==1.6.5"
+$ pip install "django==1.7"
 $ pip install -r requirements.txt
 $ pip install -r requirements-test.txt
 $ pyenv rehash
@@ -170,7 +170,7 @@ $ honcho start -f Procfile.dev
 
 これを実行すると
 
-- Kawaz3rdの起動(`python manage.py syncdb`)
+- Kawaz3rdの起動(`python manage.py runserver`)
 - gulpの起動(`npm run`)
 
 が同時に実行されます。
@@ -253,7 +253,7 @@ $ pip install -r requirements.txt
 
 ```sh
 $ rm db.sqlite3 # 元のDBを削除する
-$ python manage.py syncdb --noinput
+$ python manage.py migrate
 $ python manage.py loaddata production
 $ python manage.py loaddata debug
 ```
@@ -265,7 +265,7 @@ $ python util/syncdb.py
 Do you want to delete this file? [Y/other]
 ```
 
-これを実行すると、既存のdb.sqlite3を削除し、新しくsyncdbしてfixtureを読み込んでくれます。
+これを実行すると、既存のdb.sqlite3を削除し、新しくmigrateしてfixtureを読み込んでくれます。
 
 ## FAQ
 
