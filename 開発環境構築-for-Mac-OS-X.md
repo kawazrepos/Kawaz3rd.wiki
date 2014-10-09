@@ -162,6 +162,16 @@ $ python util/syncdb.py
 $ npm run build
 ```
 
+## 辞書のコンパイル
+
+Kawazポータルは基本は英語になっていますが、日本語向けの辞書が用意されています。
+
+以下のコマンドを実行すると辞書をコンパイルできます
+
+```
+$ python manage.py compilemessages
+```
+
 ## サーバーの起動
 
 ```sh
