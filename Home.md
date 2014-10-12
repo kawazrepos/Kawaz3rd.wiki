@@ -15,6 +15,7 @@ Kawaz 3rd 開発に関係する資料です。
 - [[クライアントサイド開発環境 for Mac OS X]]
 - [[django-heystack + ElasticSearch + Kuromojiで日本語全文検索]]
 - [[Googleカレンダー連携の設定]]
+- [[2ndのデータでデバッグを行う方法]]
 
 # デザイン
 
