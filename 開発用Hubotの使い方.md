@@ -1,12 +1,16 @@
-# 我らがKawazたん
+# Kawaz Hubot
 
-## 何できますか？
+## できること
 
 * hubotデフォルトタスク全部
-* devとかstgのデプロイ
-* magiも可
+* dev、stgのデプロイ
+* MAGIによるバックアップ（使い方）
 
-## やりかた
+## 使い方
+
+### 前提
+
+Kawaz Slackの #third-dogma チャンネルでhubotにコマンドを送ることで利用可能
 
 ### デプロイ
 
