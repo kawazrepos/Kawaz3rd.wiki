@@ -160,6 +160,14 @@ Kawazポータルは基本は英語になっていますが、日本語向けの
 $ python manage.py compilemessages
 ```
 
+## LESS/CoffeeScriptの導入
+
+`django-compress`でLESSやCoffeeScriptを使ったビルドを行うために導入が必要です。
+
+以下のインストラクションを行ってください
+
+https://github.com/kawazrepos/Kawaz3rd/wiki/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A4%E3%83%89%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83-for-Mac-OS-X
+
 ## サーバーの起動
 
 ```sh
