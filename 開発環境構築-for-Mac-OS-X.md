@@ -18,7 +18,7 @@ $ xcode-select --install
 導入していない方は、下記のように導入してください。
 
 ```sh
-$ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)" # Install Homebrew
+$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
 また、Homebrewの拡張である`Homebrew Cask`が非常に秀逸なのでこれも紹介します。
