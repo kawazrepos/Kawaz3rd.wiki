@@ -12,6 +12,7 @@
 
 ```sh
 $ curl -L git.io/nodebrew | perl - setup
+$ export PATH=$HOME/.nodebrew/current/bin:$PATH
 ```
 
 ## nodeのインストール
@@ -26,37 +27,23 @@ $ nodebrew use v0.10.28
 
 ## 依存パッケージのインストール
 
-npm(node package manager)というnode製のライブラリを簡単に導入するツールを使って依存パッケージを導入します。
+npm(node package manager)というnode製のライブラリを簡単に導入するツールを使ってLESSとCoffeeScriptを導入する
 
 ```sh
-$ cd ~/Kawaz3rd
-$ npm install
+$ npm install -g coffee-script
+$ npm install -g less
 ```
 
 これで必要なものが導入されたはずです！
 
-# クライアントサイドの開発ユーティリティ
-
-## gulp
-
-`gulp`はファイルの変更を監視し、変更された時点で何らかの操作をしてくれるツールです。
-
-実行するには、以下のコマンド入力します。
-
-```sh
-$ npm start
-```
-
-third-impactでは以下の用途に用いています。`gulp`が実行されている間、以下の効果が現れます。
-
 ### CoffeeScript
 
-`src/kawaz/statics/coffee`内のファイルが変更されると、自動的にCoffeeScriptをJavaScriptにコンパイルし、`src/kawaz/statics/js`内に保存します。
+`src/statics/coffee`内のファイルが変更されると、自動的にCoffeeScriptをJavaScriptにコンパイルし、`src/statics/js`内に保存します。
 
 
 ### LESS
 
-`src/kawaz/statics/less`内のファイルが変更されると、自動的にLESSをCSSにコンパイルし、`src/kawaz/statics/css`内に保存します。
+`src/statics/less`内のファイルが変更されると、自動的にLESSをCSSにコンパイルし、`src/statics/css`内に保存します。
 
 ### LiveReload
 
@@ -73,6 +60,6 @@ Google Chromeの拡張として提供されているため、ブラウザにイ�
 
 ブラウザの右上にアイコンが増えるので、`localhost:8000/`でクリックして、有効な状態にしてください。
 
-その後、`gulp`を走らせ、該当のファイルを更新すると、即座にブラウザがリロードされます。
+その後、`honcho`を走らせ、該当のファイルを更新すると、即座にブラウザがリロードされます。
 
 さらに、CSSが更新された場合は、ページ自体は更新されずにCSSだけを再読込してくれる頭の良さなので、シームレスに変更結果を確認できます。
