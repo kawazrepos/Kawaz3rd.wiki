@@ -57,9 +57,9 @@ $ which pyenv
 > /usr/local/bin/pyenv
 ```
 
-## Python 3.3.3のインストール
+## Python 3.3.5のインストール
 
-`Kawaz3rd`は現時点でPython3.3.3での開発を前提にしております。
+`Kawaz3rd`は現時点でPython3.3.5での開発を前提にしております。
 
 ```sh
 $ pyenv install 3.3.5
