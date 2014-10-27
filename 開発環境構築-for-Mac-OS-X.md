@@ -113,8 +113,8 @@ Pythonのパッケージ管理ツールである`pip`を用いてインストー
 
 ```sh
 $ pip install "django==1.7"
-$ pip install -r requirements.txt
-$ pip install -r requirements-test.txt
+$ pip install -r config/requirements.txt
+$ pip install -r config/requirements-test.txt
 $ pyenv rehash
 ```
 
