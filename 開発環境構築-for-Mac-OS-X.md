@@ -141,7 +141,7 @@ $ python manage.py test kawaz
 
 ```sh
 $ cd ~/Kawaz3rd
-$ python util/syncdb.py
+$ python manage.py init_database
 ```
 
 これを実行すると、以下の操作をまとめて行ってくれます
@@ -149,18 +149,6 @@ $ python util/syncdb.py
 - databaseの初期化
 - fixtureの読み込み
 - RecentActivityの取得
-
-## クライアントサイドの環境構築
-
-[クライアントサイド開発環境 for Mac OS X · kawazrepos/Kawaz3rd Wiki](https://github.com/kawazrepos/Kawaz3rd/wiki/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A4%E3%83%89%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83-for-Mac-OS-X)
-
-## CoffeeScript/LESSのビルド
-
-初回起動時のみ明示的にビルドしてあげる必要がある
-
-```sh
-$ npm run build
-```
 
 ## 辞書のコンパイル
 
@@ -175,13 +163,13 @@ $ python manage.py compilemessages
 ## サーバーの起動
 
 ```sh
-$ honcho start -f Procfile.dev
+$ honcho start -f config/Procfile.dev
 ```
 
 これを実行すると
 
 - Kawaz3rdの起動(`python manage.py runserver`)
-- gulpの起動(`npm run`)
+- LiveReloadの起動
 
 が同時に実行されます。
 
@@ -254,7 +242,7 @@ $ git pull
 その場合、下記を再実行してください。
 
 ```sh
-$ pip install -r requirements.txt
+$ pip install -r config/requirements.txt
 ```
 
 ## DBを作り直す
@@ -271,7 +259,7 @@ $ python manage.py loaddata debug
 また、syncdb用のお便利スクリプトを作りました。
 
 ```sh
-$ python util/syncdb.py
+$ python manage.py init_database
 Do you want to delete this file? [Y/other]
 ```
 
