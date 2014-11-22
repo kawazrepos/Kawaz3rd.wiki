@@ -184,6 +184,32 @@ $ ./utils/decrypt-files $PASSWORD
 
 複合後、`config/activities`などに`.json`ファイルが生成されていれば正常です。
 
+## CaseInsensitive対応
+
+`django-admindoc`というプラグイン、Mac OS X限定で、エラー吐いて死ぬという問題がある。
+
+http://patrick.arminio.info/blog/2012/02/fix-valueerror-unknown-locale-utf8/
+
+以下のコマンドを打ち込み、以下のようなエラーが出たら、お使いの環境では上手く動かないので、別途設定が必要。
+
+```sh
+$ python -c 'import locale; print(locale.getdefaultlocale());'
+ValueError: unknown locale: UTF-8
+```
+
+上記のようなエラーが出た場合、`~/.bash_profile`などに以下のような設定を追記してください。
+
+```sh
+export LANG="ja_JP.UTF-8"
+export LC_COLLATE="ja_JP.UTF-8"
+export LC_CTYPE="ja_JP.UTF-8"
+export LC_MESSAGES="ja_JP.UTF-8"
+export LC_MONETARY="ja_JP.UTF-8"
+export LC_NUMERIC="ja_JP.UTF-8"
+export LC_TIME="ja_JP.UTF-8"
+export LC_ALL=
+```
+
 ## サーバーの起動
 
 ```sh
