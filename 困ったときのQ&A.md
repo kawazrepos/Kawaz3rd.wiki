@@ -23,3 +23,11 @@ django.core.exceptions.ImproperlyConfigured: GCAL_EVENT_MODEL is required to be 
 エラーがわかりにくいが、gpgによる鍵の復号が必要
 
 https://github.com/kawazrepos/Kawaz3rd/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-for-Mac-OS-X#%E9%8D%B5%E3%81%AE%E5%BE%A9%E5%8F%B7
+
+## migrationやサーバー起動時に`unknown locale: UTF-8`とか言われる
+
+参照
+
+https://github.com/kawazrepos/Kawaz3rd/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89-for-Mac-OS-X#caseinsensitive%E5%AF%BE%E5%BF%9C
+
+
