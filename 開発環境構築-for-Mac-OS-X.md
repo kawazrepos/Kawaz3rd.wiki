@@ -168,6 +168,20 @@ $ python manage.py compilemessages
 
 https://github.com/kawazrepos/Kawaz3rd/wiki/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A4%E3%83%89%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83-for-Mac-OS-X
 
+## 鍵の復号
+
+Google CalendarやTwitter連携を使うためにAPIキーを復号する必要があります。
+
+リポジトリには暗号化されたAPIキーが含まれていて、復号には復号用のパスワードが必要です。
+
+復号用パスワードは、KeePassに入っているので、ゼーレに聞いてください。
+
+```sh
+$ brew install gpg
+$ cd kawaz3rd
+$ ./utils/decrypt-files $PASSWORD
+```
+
 ## サーバーの起動
 
 ```sh
