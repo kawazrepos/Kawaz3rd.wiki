@@ -43,6 +43,5 @@ https://github.com/kawazrepos/Kawaz3rd/wiki/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83
 とりあえずsubmodule更新だ
 
 ```sh
-$ git submodule init
-$ git submodule update
+$ git submodule update --recursive
 ```
