@@ -182,6 +182,8 @@ $ cd kawaz3rd
 $ ./utils/decrypt-files $PASSWORD
 ```
 
+複合後、`config/activities`などに`.json`ファイルが生成されていれば正常です。
+
 ## サーバーの起動
 
 ```sh
