@@ -19,7 +19,6 @@ $ pip install -r config/requirements.txt
 とりあえず打っておいて損はないから試す
 
 ```sh
-$ pip install -r config/requirements-production.txt
 $ pip install -r config/requirements-test.txt
 ```
 
