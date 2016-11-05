@@ -8,6 +8,8 @@
 
 (Create New Client ID > Installed Application > Other)
 
+アカウントはwebmaster@kawaz.org
+
 ### 2 アクセストークンを取得する
 
 ```
@@ -18,8 +20,16 @@ python manage.py login_to_google_calendar_api
 
 無事に完了すると、`src/kawaz/config/gcal/credentials.json`にアクセストークンが保存される
 
+### 3 認証情報を暗号化してコミットする
 
-### 3 `GCAL_CALENDAR_ID`をセットする
+```sh
+$ utils/encrypt-files <PASSWORD>
+```
+
+`PASSWORD`はseeleメンバーに聞くこと。
+これで暗号化される。これで生成されたファイルをコミットする。
+
+### 4 `GCAL_CALENDAR_ID`をセットする
 
 `local_settings.py`の`GCAL_CALENDAR_ID`に同期用のGoogleカレンダーIDをセットする。
 
